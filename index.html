@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زهرة واتش | Zohra Watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070911;
+      --surface: #0e1320;
+      --surface-2: #141b2d;
+      --surface-3: #1b243b;
+      --text: #f3f6fc;
+      --muted: #93a0b8;
+      --primary: #7c3aed;
+      --primary-soft: rgba(124, 58, 237, 0.16);
+      --primary-2: #3b82f6;
+      --violet: #a78bfa;
+      --live: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(167, 139, 250, 0.28);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: dark; }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Cairo", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(124, 58, 237, 0.12), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.10), transparent 34%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 58px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14, 19, 32, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg { width: 18px; height: 18px; fill: #fff; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text small { font-family: "Cairo", sans-serif; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    input, button, label.btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      outline: none;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+    }
+
+    input {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 14px;
+      min-width: 135px;
+      min-height: 42px;
+    }
+
+    input::placeholder { color: var(--muted); }
+    input:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.18); }
+
+    button, label.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:hover:not(:disabled), label.btn:hover { filter: brightness(1.07); }
+    button:active:not(:disabled), label.btn:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    button.ghost, label.btn.ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      border-color: var(--border);
+    }
+
+    button.ghost:hover:not(:disabled), label.btn.ghost:hover {
+      filter: none;
+      background: var(--surface-3);
+      border-color: var(--border-strong);
+    }
+
+    button.warn-btn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    button.warn-btn:hover:not(:disabled) { filter: none; background: rgba(245, 158, 11, 0.28); }
+
+    .container {
+      max-width: 1280px;
+      margin: 18px auto 24px;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Auth Gate & Lobby */
+    .centered-card {
+      max-width: 720px;
+      margin: 28px auto;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .centered-card h2 { font-size: 1.25rem; font-weight: 800; }
+    .centered-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .user-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Waiting Lobby */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .lobby-grid { grid-template-columns: 1.2fr 0.8fr; align-items: start; }
+    }
+
+    .lobby-panel {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lobby-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .badge.ok { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .badge.warn { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
+    .badge.err { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.38); }
+    .badge.host { background: var(--primary-soft); color: #ddd6fe; border-color: var(--border-strong); }
+
+    .compare-box {
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.87rem;
+    }
+
+    .compare-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .compare-row:last-child { padding-bottom: 0; border-bottom: 0; }
+    .compare-row span:first-child { color: var(--muted); }
+    .compare-row strong { word-break: break-word; text-align: left; direction: ltr; }
+
+    .match-status-box {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .match-status-box.ok { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.38); color: #86efac; }
+    .match-status-box.warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.38); color: #fde68a; }
+    .match-status-box.err { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.42); color: #fca5a5; }
+
+    /* Participants List */
+    .participants-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .participant-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .participant-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .participant-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .participant-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #64748b;
+      flex-shrink: 0;
+    }
+
+    .dot.ok { background: var(--live); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18); }
+    .dot.warn { background: var(--warn); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+    .dot.err { background: var(--err); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18); }
+
+    /* Watch Stage */
+    .watch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .watch-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage {
+      aspect-ratio: 16 / 9;
+      background: #04060b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: none;
+      background: #000;
+      object-fit: contain;
+    }
+
+    .bar, .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      flex-wrap: wrap;
+    }
+
+    .meta { background: rgba(14, 19, 32, 0.92); color: var(--muted); font-size: 0.8rem; }
+
+    /* Inline participants strip inside watch screen */
+    .watch-participants {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: rgba(14, 19, 32, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .watch-participants-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Chat Panel (Zohra Chat Inspired) */
+    .chat {
+      display: flex;
+      flex-direction: column;
+      height: min(620px, calc(100dvh - 150px));
+      min-height: 400px;
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    #roomTag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      border: 1px solid var(--border-strong);
+      color: #ddd6fe;
+      direction: ltr;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+      background: rgba(7, 9, 17, 0.35);
+    }
+
+    .messages:empty::before {
+      content: "لا توجد رسائل بعد — ابدأ المحادثة هنا";
+      margin: auto;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border);
+    }
+
+    .msg {
+      align-self: flex-start;
+      max-width: 88%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 9px 13px;
+      border-radius: 16px 4px 16px 16px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .msg.mine {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(59, 130, 246, 0.22));
+      border-color: rgba(167, 139, 250, 0.32);
+      border-radius: 4px 16px 16px 16px;
+    }
+
+    .msg small { display: block; color: var(--violet); font-size: 0.72rem; font-weight: 700; margin-bottom: 2px; }
+    .msg.mine small { color: #c4b5fd; }
+
+    .chat-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-form input { flex: 1; min-width: 0; background: var(--surface); }
+
+    /* Fixed Bottom Status / Firestore Diagnostic Bar */
+    .bottom-bar {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(11, 16, 32, 0.96);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    .bottom-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bottom-status.err { color: #fca5a5; font-weight: 700; }
+    .bottom-status.warn { color: #fde68a; }
+    .bottom-status.ok { color: #86efac; }
+
+    .bottom-db { color: var(--muted); font-size: 0.74rem; direction: ltr; white-space: nowrap; }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 12px; }
+      header .controls { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      header input { min-width: 0; width: 100%; }
+      #joinBtn { grid-column: 1 / -1; width: 100%; }
+      .bottom-db { display: none; }
+      .chat { height: 430px; min-height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5z" /></svg>
+        </div>
+        <div class="brand-text">
+          <span>Zohra Watch</span>
+          <small>مشاهدة متزامنة مع الأندرويد</small>
+        </div>
+      </div>
+
+      <div class="controls" id="headerJoinControls">
+        <input id="nameInput" placeholder="اسمك" maxlength="40" />
+        <input id="roomInput" placeholder="رمز الغرفة (مثل EMHKJX)" maxlength="16" />
+        <button id="joinBtn" type="button">دخول / انضمام</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hidden shared file input -->
+    <input id="fileInput" type="file" accept="video/*" style="display:none;" />
+
+    <!-- 1. Auth Panel (required by Firestore security rules) -->
+    <section id="authSection" class="card centered-card">
+      <h2>تسجيل الدخول للاتصال بغرف Zohra Watch</h2>
+      <p>قواعد الأمان المنشورة في Firestore تشترط تسجيل الدخول بـ <strong>Google</strong> حتى يظهر اسمك في عدّاد المشاركين على الأندرويد وتتمكن من المزامنة والشات بدون أخطاء <code>permission-denied</code>.</p>
+      <div class="controls">
+        <button id="googleSignInBtn" type="button">تسجيل الدخول عبر Google</button>
+      </div>
+    </section>
+
+    <!-- 2. Welcome / Enter Room Prompt (when signed in, not yet in a room) -->
+    <section id="idleSection" class="card centered-card hidden">
+      <div class="lobby-header">
+        <div class="user-chip">
+          <img id="userAvatar" alt="" style="display:none;" />
+          <span id="userLabel">مستخدم مسجّل</span>
+        </div>
+        <button id="signOutBtn" class="ghost" type="button">تسجيل الخروج</button>
+      </div>
+      <h2>جاهز للانضمام إلى الغرفة</h2>
+      <p>اكتب رمز الغرفة في الأعلى (مثل <code>EMHKJX</code>) واضغط <strong>دخول / انضمام</strong> لفتح شاشة الانتظار ومطابقة ملف الفيديو مع تطبيق الأندرويد.</p>
+    </section>
+
+    <!-- 3. Waiting Lobby & File Match Screen -->
+    <section id="lobbySection" class="hidden">
+      <div class="lobby-grid">
+        <div class="card lobby-panel">
+          <div class="lobby-header">
+            <div>
+              <h2>شاشة الانتظار ومطابقة الملف</h2>
+              <p style="color:var(--muted); font-size:0.84rem;">الملف المحلي لا يُرفع للسيرفر؛ تتم مشاركة الاسم والحجم فقط للتحقق والمزامنة.</p>
+            </div>
+            <span id="lobbyRoomBadge" class="badge host">#--</span>
+          </div>
+
+          <div class="controls">
+            <label class="btn" for="fileInput">اختيار ملف فيديو من الجهاز</label>
+            <button id="lobbyLeaveBtn" class="ghost" type="button">خروج من الغرفة</button>
+          </div>
+
+          <div class="compare-box">
+            <div class="compare-row">
+              <span>ملفك المحلي</span>
+              <strong id="lobbyLocalFile">لم يتم الاختيار بعد</strong>
+            </div>
+            <div class="compare-row">
+              <span>حجم ملفك</span>
+              <strong id="lobbyLocalSize">--</strong>
+            </div>
+            <div class="compare-row">
+              <span>ملف الغرفة / الطرف الآخر</span>
+              <strong id="lobbyRemoteFile">لا يوجد ملف مسجل بعد</strong>
+            </div>
+            <div class="compare-row">
+              <span>حجم ملف الطرف الآخر</span>
+              <strong id="lobbyRemoteSize">--</strong>
+            </div>
+          </div>
+
+          <div id="matchStatusBox" class="match-status-box warn">في انتظار اختيار ملف الفيديو</div>
+
+          <div class="controls">
+            <button id="enterWatchBtn" type="button" disabled>دخول للمشاهدة المتزامنة</button>
+            <button id="forceEnterBtn" class="warn-btn" type="button" disabled>دخول على مسؤوليتي</button>
+          </div>
+        </div>
+
+        <aside class="card lobby-panel">
+          <div class="lobby-header">
+            <h3 style="font-size:1rem;">المشاركون في الغرفة</h3>
+            <span id="lobbyCountBadge" class="badge ok">0 متصل</span>
+          </div>
+          <div id="lobbyParticipants" class="participants-list"></div>
+          <p style="color:var(--muted); font-size:0.78rem; line-height:1.55;">
+            يتم تحديث <code>lastSeenAt</code> كل 15 ثانية وإضافة <code>uid</code> داخل <code>memberUids</code> حتى يظهر مستخدم الويب فورًا في عدّاد الأندرويد.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. Active Watch & Chat Stage -->
+    <section id="watchSection" class="watch-grid hidden">
+      <div class="card">
+        <div class="stage">
+          <video id="video" controls playsinline></video>
+        </div>
+        <div class="bar">
+          <div class="controls">
+            <button id="syncBtn" class="ghost" type="button">مزامنة الآن</button>
+            <button id="backLobbyBtn" class="ghost" type="button">شاشة الانتظار</button>
+            <label class="btn ghost" for="fileInput" style="min-height:38px;padding:7px 14px;font-size:0.82rem;">تغيير الملف</label>
+          </div>
+          <button id="leaveBtn" class="ghost" type="button">خروج</button>
+        </div>
+        <div class="meta">
+          <span id="localMeta">ملفك: لا يوجد</span>
+          <span id="remoteMeta">الغرفة: --</span>
+        </div>
+        <div class="watch-participants">
+          <div class="watch-participants-head">
+            <span>قائمة المشاركين الفعلية (Firestore)</span>
+            <span id="watchCountBadge" class="badge ok">0 متصل</span>
+          </div>
+          <div id="watchParticipants" class="participants-list"></div>
+        </div>
+      </div>
+
+      <aside class="card chat">
+        <div class="chat-head">
+          <strong>الشات</strong>
+          <span id="roomTag">--</span>
+        </div>
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" placeholder="رسالة..." autocomplete="off" />
+          <button type="submit">إرسال</button>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bottom-bar" role="status">
+    <div id="bottomStatusWrap" class="bottom-status">
+      <span id="dot" class="dot"></span>
+      <span id="status">غير متصل</span>
+    </div>
+    <span class="bottom-db">DB: ai-studio-android-zohrawat-5f849b75-eef9-4217-b4ac-d35306860ef9</span>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot,
+      collection, addDoc, query, where, orderBy, serverTimestamp, arrayUnion, arrayRemove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLt2_FeCvW7nCnuhI97K03O0b2rzfKsP8",
+      authDomain: "gen-lang-client-0854727551.firebaseapp.com",
+      projectId: "gen-lang-client-0854727551",
+      storageBucket: "gen-lang-client-0854727551.firebasestorage.app",
+      messagingSenderId: "292684530219",
+      appId: "1:292684530219:web:80d603fa7411310ca8206e"
+    };
+
+    const FIRESTORE_DB_ID = "ai-studio-android-zohrawat-5f849b75-eef9-4217-b4ac-d35306860ef9";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app, FIRESTORE_DB_ID);
+
+    const $ = (id) => document.getElementById(id);
+    const video = $("video");
+
+    let currentUser = null;
+    let room = "";
+    let roomData = null;
+    let userRole = "GUEST";
+    let isHost = false;
+    let canPause = false;
+    let inWatchView = false;
+
+    let applyingRemote = false;
+    let suppressUntil = 0;
+    let lastRemoteSeq = -1;
+    let pendingRoomSnapshot = null;
+
+    let unsubRoom = null;
+    let unsubMsgs = null;
+    let participantUnsubs = new Map();
+    let participantsMap = new Map();
+    let heartbeatTimer = null;
+
+    let localFile = null;
+    let localDurationMs = 0;
+    let objectUrl = "";
+    let fileMatched = false;
+
+    function setStatus(mode, text) {
+      $("dot").className = "dot" + (mode ? " " + mode : "");
+      $("bottomStatusWrap").className = "bottom-status" + (mode ? " " + mode : "");
+      $("status").textContent = text;
+    }
+
+    function showErr(ctx, err) {
+      console.error(`[Zohra Watch - ${ctx}]`, err);
+      const code = err?.code || "";
+      const msg = err?.message || String(err);
+      setStatus("err", `${ctx}: ${code ? code + " — " : ""}${msg}`);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function formatBytes(bytes) {
+      const n = Number(bytes) || 0;
+      if (n <= 0) return "0 B";
+      const mb = n / (1024 * 1024);
+      if (mb >= 1024) return `${(mb / 1024).toFixed(2)} GB (${n.toLocaleString()} bytes)`;
+      if (mb >= 1) return `${mb.toFixed(1)} MB (${n.toLocaleString()} bytes)`;
+      return `${(n / 1024).toFixed(1)} KB (${n.toLocaleString()} bytes)`;
+    }
+
+    function formatLastSeen(ts) {
+      if (!ts) return "الآن";
+      const ms = typeof ts?.toMillis === "function" ? ts.toMillis() : Number(ts) || 0;
+      if (!ms) return "الآن";
+      const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+      if (diffSec < 30) return "متصل الآن";
+      if (diffSec < 90) return `منذ ${diffSec} ثانية`;
+      return `غير متصل منذ ${Math.floor(diffSec / 60)} دقيقة`;
+    }
+
+    function isOnline(ts) {
+      if (!ts) return true;
+      const ms = typeof ts?.toMillis === "function" ? ts.toMillis() : Number(ts) || 0;
+      if (!ms) return true;
+      return (Date.now() - ms) < 90000;
+    }
+
+    function getDisplayName() {
+      const typed = ($("nameInput").value || "").trim().slice(0, 40);
+      if (typed) return typed;
+      if (currentUser?.displayName) return currentUser.displayName.trim().slice(0, 40);
+      return "Web User";
+    }
+
+    function updateViewVisibility() {
+      $("authSection").classList.toggle("hidden", Boolean(currentUser));
+      $("idleSection").classList.toggle("hidden", !currentUser || Boolean(room));
+      $("lobbySection").classList.toggle("hidden", !currentUser || !room || inWatchView);
+      $("watchSection").classList.toggle("hidden", !currentUser || !room || !inWatchView);
+    }
+
+    function cleanupParticipantListeners() {
+      participantUnsubs.forEach((u) => { try { u(); } catch {} });
+      participantUnsubs.clear();
+      participantsMap.clear();
+    }
+
+    function cleanupListeners() {
+      if (heartbeatTimer) {
+        clearInterval(heartbeatTimer);
+        heartbeatTimer = null;
+      }
+      if (unsubRoom) { try { unsubRoom(); } catch {} unsubRoom = null; }
+      if (unsubMsgs) { try { unsubMsgs(); } catch {} unsubMsgs = null; }
+      cleanupParticipantListeners();
+    }
+
+    function syncParticipantSubscriptions(memberUids) {
+      const unique = Array.from(new Set(memberUids || [])).slice(0, 20);
+      // Remove listeners for users who left
+      for (const [uid, unsub] of participantUnsubs.entries()) {
+        if (!unique.includes(uid)) {
+          try { unsub(); } catch {}
+          participantUnsubs.delete(uid);
+          participantsMap.delete(uid);
+        }
+      }
+      // Subscribe individually (matches firestore.rules: allow get only, allow list: false)
+      unique.forEach((uid) => {
+        if (participantUnsubs.has(uid)) return;
+        const pRef = doc(db, "rooms", room, "participants", uid);
+        const unsub = onSnapshot(
+          pRef,
+          (snap) => {
+            if (snap.exists()) {
+              participantsMap.set(uid, snap.data());
+              if (currentUser && uid === currentUser.uid) {
+                canPause = snap.data().canPause === true;
+              }
+            } else {
+              participantsMap.delete(uid);
+            }
+            renderParticipants();
+            renderLobbyFileComparison();
+          },
+          (err) => showErr(`قراءة عضو (${uid.slice(0, 6)})`, err)
+        );
+        participantUnsubs.set(uid, unsub);
+      });
+    }
+
+    function renderParticipants() {
+      const totalMembers = Array.isArray(roomData?.memberUids) ? roomData.memberUids.length : participantsMap.size;
+      const docs = Array.from(participantsMap.values());
+      const badgeText = `${totalMembers} ${totalMembers === 1 ? "مشارك" : "مشاركين"}`;
+      $("lobbyCountBadge").textContent = badgeText;
+      $("watchCountBadge").textContent = badgeText;
+
+      const html = (roomData?.memberUids || []).map((uid) => {
+        const p = participantsMap.get(uid);
+        const isMe = currentUser && uid === currentUser.uid;
+        const online = p ? isOnline(p.lastSeenAt) : false;
+        const name = p?.displayName || `مستخدم (${uid.slice(0, 6)})`;
+        const role = p?.role === "HOST" || uid === roomData?.hostId ? "HOST" : "GUEST";
+        const platformHint = p?.connectionState && String(p.connectionState).startsWith("WEB") ? "Web" : "App";
+        const fileInfo = p?.localFileName
+          ? `${p.localFileName} • ${formatBytes(p.localFileSizeBytes || 0)}`
+          : "لم يختَر ملفًا بعد";
+        const readyLabel = p?.ready ? "جاهز" : "في الانتظار";
+
+        return `
+          <div class="participant-item">
+            <div class="participant-top">
+              <span class="participant-name">
+                <span class="dot ${online ? "ok" : "warn"}"></span>
+                ${esc(name)}${isMe ? " (أنت)" : ""}
+              </span>
+              <span class="controls" style="gap:5px;">
+                <span class="badge ${role === "HOST" ? "host" : ""}">${role}</span>
+                <span class="badge">${platformHint}</span>
+                <span class="badge ${p?.ready ? "ok" : "warn"}">${readyLabel}</span>
+              </span>
+            </div>
+            <div class="participant-meta">${esc(fileInfo)} • ${esc(p ? formatLastSeen(p.lastSeenAt) : "جاري التحميل...")}</div>
+          </div>
+        `;
+      }).join("");
+
+      const empty = '<div class="participant-item"><div class="participant-meta">لا يوجد مشاركون ظاهرون بعد.</div></div>';
+      $("lobbyParticipants").innerHTML = html || empty;
+      $("watchParticipants").innerHTML = html || empty;
+    }
+
+    function getOtherParticipantWithFile() {
+      for (const [uid, p] of participantsMap.entries()) {
+        if (currentUser && uid === currentUser.uid) continue;
+        if (p?.localFileName || (p?.localFileSizeBytes || 0) > 0) return p;
+      }
+      return null;
+    }
+
+    function renderLobbyFileComparison() {
+      const remote = getOtherParticipantWithFile();
+      const box = $("matchStatusBox");
+      const enterBtn = $("enterWatchBtn");
+      const forceBtn = $("forceEnterBtn");
+
+      if (localFile) {
+        $("lobbyLocalFile").textContent = localFile.name;
+        $("lobbyLocalSize").textContent = formatBytes(localFile.size);
+        $("localMeta").textContent = `ملفك: ${localFile.name} (${(localFile.size / (1024 * 1024)).toFixed(1)} MB)`;
+      } else {
+        $("lobbyLocalFile").textContent = "لم يتم الاختيار بعد";
+        $("lobbyLocalSize").textContent = "--";
+        $("localMeta").textContent = "ملفك: لا يوجد";
+      }
+
+      if (remote) {
+        $("lobbyRemoteFile").textContent = remote.localFileName || "(بدون اسم)";
+        $("lobbyRemoteSize").textContent = remote.localFileSizeBytes ? formatBytes(remote.localFileSizeBytes) : "--";
+      } else if (roomData?.movieTitle) {
+        $("lobbyRemoteFile").textContent = roomData.movieTitle;
+        $("lobbyRemoteSize").textContent = roomData.hostDurationMs ? `المدة: ${Math.round(roomData.hostDurationMs / 1000)}s` : "لم يسجّل الحجم بعد";
+      } else {
+        $("lobbyRemoteFile").textContent = "لا يوجد ملف مسجل بعد";
+        $("lobbyRemoteSize").textContent = "--";
+      }
+
+      forceBtn.disabled = !localFile;
+      fileMatched = false;
+
+      if (!localFile) {
+        box.className = "match-status-box warn";
+        box.textContent = "في انتظار اختيار ملف الفيديو من جهازك";
+        enterBtn.disabled = true;
+        return;
+      }
+
+      if (!remote || !remote.localFileSizeBytes) {
+        box.className = "match-status-box warn";
+        box.textContent = "في انتظار مطابقة الملف (لم يختَر الطرف الآخر ملفًا بحجم مسجّل بعد — يمكنك الدخول على مسؤوليتك)";
+        enterBtn.disabled = true;
+        return;
+      }
+
+      const sameSize = Number(localFile.size) === Number(remote.localFileSizeBytes);
+      const sameName = (localFile.name || "").trim() === (remote.localFileName || "").trim();
+
+      if (sameSize && sameName) {
+        fileMatched = true;
+        box.className = "match-status-box ok";
+        box.textContent = "جاهز للدخول • الملف مطابق تمامًا (الاسم والحجم)";
+        enterBtn.disabled = false;
+      } else if (sameSize) {
+        fileMatched = true;
+        box.className = "match-status-box ok";
+        box.textContent = "جاهز للدخول • الحجم مطابق تمامًا (اسم الملف مختلف، مناسب لنسخ مترجمة)";
+        enterBtn.disabled = false;
+      } else {
+        box.className = "match-status-box err";
+        box.textContent = `الملف غير مطابق (الحجم مختلف: ملفك ${(localFile.size / (1024 * 1024)).toFixed(1)} MB مقابل ${(remote.localFileSizeBytes / (1024 * 1024)).toFixed(1)} MB)`;
+        enterBtn.disabled = true;
+      }
+    }
+
+    async function updateSelfParticipant(readyOverride) {
+      if (!currentUser || !room) return;
+      const pRef = doc(db, "rooms", room, "participants", currentUser.uid);
+      const payload = {
+        displayName: getDisplayName(),
+        ready: typeof readyOverride === "boolean" ? readyOverride : inWatchView || fileMatched,
+        connectionState: inWatchView ? "WEB_WATCHING" : "WEB_LOBBY",
+        lastSeenAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      if (localFile) {
+        payload.localFileName = String(localFile.name).slice(0, 120);
+        payload.localFileSizeBytes = Number(localFile.size);
+        if (localDurationMs > 0) payload.localDurationMs = Math.min(86400000, Math.round(localDurationMs));
+      }
+      try {
+        await updateDoc(pRef, payload);
+      } catch (err) {
+        showErr("تحديث حضور الويب", err);
+      }
+    }
+
+    function applyRemoteRoomState(d) {
+      if (!d) return;
+      const rate = typeof d.playbackRate === "number" && d.playbackRate >= 0.25 && d.playbackRate <= 4.0 ? d.playbackRate : 1;
+      $("remoteMeta").textContent = `الغرفة: ${d.roomCode || room} (${d.playing ? "تشغيل" : "إيقاف"}) • ${rate}x`;
+
+      if (!inWatchView || !video.src || video.readyState < 1) {
+        pendingRoomSnapshot = d;
+        return;
+      }
+
+      if (typeof d.syncSequence === "number" && d.syncSequence === lastRemoteSeq && d.lastControlledBy === currentUser?.uid) {
+        return;
+      }
+      if (typeof d.syncSequence === "number") lastRemoteSeq = d.syncSequence;
+
+      applyingRemote = true;
+      suppressUntil = Date.now() + 800;
+
+      if (video.playbackRate !== rate) {
+        video.playbackRate = rate;
+      }
+      if (typeof d.positionMs === "number") {
+        let targetSec = Math.max(0, d.positionMs / 1000);
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          targetSec = Math.min(targetSec, Math.max(0, video.duration - 0.1));
+        }
+        if (Math.abs((video.currentTime || 0) - targetSec) > 1.2) {
+          video.currentTime = targetSec;
+        }
+      }
+      if (d.playing && video.paused) {
+        video.play().catch((err) => {
+          console.warn("Autoplay blocked:", err);
+          setStatus("warn", "اضغط زر Play داخل المشغل للسماح بالتشغيل التلقائي");
+        });
+      } else if (!d.playing && !video.paused) {
+        video.pause();
+      }
+      setTimeout(() => { applyingRemote = false; }, 350);
+    }
+
+    function subscribeMessages() {
+      if (unsubMsgs) { try { unsubMsgs(); } catch {} unsubMsgs = null; }
+      const msgsQuery = query(
+        collection(db, "rooms", room, "messages"),
+        where("memberUids", "array-contains", currentUser.uid),
+        orderBy("createdAt", "asc")
+      );
+      unsubMsgs = onSnapshot(
+        msgsQuery,
+        (snap) => {
+          const list = $("messages");
+          list.innerHTML = "";
+          snap.forEach((docSnap) => {
+            const m = docSnap.data();
+            const div = document.createElement("div");
+            div.className = "msg" + (m.senderId === currentUser.uid ? " mine" : "");
+            div.innerHTML = `<small>${esc(m.senderName || "ضيف")}</small>${esc(m.text || "")}`;
+            list.appendChild(div);
+          });
+          list.scrollTop = list.scrollHeight;
+        },
+        (err) => showErr("الشات", err)
+      );
+    }
+
+    async function joinRoom() {
+      if (!currentUser) {
+        setStatus("warn", "سجّل الدخول عبر Google أولاً.");
+        return;
+      }
+      const code = ($("roomInput").value || "").trim().toUpperCase();
+      if (!code || code.length < 4 || code.length > 16 || !/^[A-Z0-9_-]+$/.test(code)) {
+        return setStatus("warn", "اكتب رمز غرفة صحيح (4 إلى 16 حرفًا أو رقمًا).");
+      }
+
+      cleanupListeners();
+      room = code;
+      inWatchView = false;
+      $("roomTag").textContent = "#" + room;
+      $("lobbyRoomBadge").textContent = "#" + room;
+      setStatus("warn", "جاري الاتصال بـ Firestore...");
+
+      const roomRef = doc(db, "rooms", room);
+      const participantRef = doc(db, "rooms", room, "participants", currentUser.uid);
+      const senderName = getDisplayName();
+      const avatarIndex = Math.abs(currentUser.uid.charCodeAt(0) || 0) % 8;
+
+      try {
+        const snap = await getDoc(roomRef);
+        if (!snap.exists()) {
+          // Create new room matching firestore.rules exact schema
+          isHost = true;
+          userRole = "HOST";
+          await setDoc(roomRef, {
+            roomCode: room,
+            name: "Zohra Watch Party",
+            hostId: currentUser.uid,
+            hostName: senderName,
+            mode: "LOCAL_SYNC",
+            movieTitle: localFile ? localFile.name.slice(0, 120) : "",
+            hostDurationMs: 0,
+            playing: false,
+            positionMs: 0,
+            playbackRate: 1.0,
+            syncSequence: 0,
+            locked: false,
+            sessionStarted: false,
+            subtitlesLockedByDefault: false,
+            memberUids: [currentUser.uid],
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          const data = snap.data();
+          roomData = data;
+          isHost = data.hostId === currentUser.uid;
+          userRole = isHost ? "HOST" : "GUEST";
+          const alreadyMember = Array.isArray(data.memberUids) && data.memberUids.includes(currentUser.uid);
+          if (!alreadyMember) {
+            if (data.locked) {
+              room = "";
+              return setStatus("err", "الغرفة مقفولة من المضيف.");
+            }
+            // Tier 3 guest self-join: ONLY memberUids + updatedAt
+            await updateDoc(roomRef, {
+              memberUids: arrayUnion(currentUser.uid),
+              updatedAt: serverTimestamp()
+            });
+          }
+        }
+
+        // Write participant doc matching firestore.rules & Android WatchRepository schema
+        const existingPart = await getDoc(participantRef);
+        if (!existingPart.exists()) {
+          await setDoc(participantRef, {
+            userId: currentUser.uid,
+            roomId: room,
+            displayName: senderName,
+            avatarIndex,
+            photoUrl: (currentUser.photoURL || "").slice(0, 600),
+            role: userRole,
+            muted: false,
+            subtitleLocked: false,
+            subtitleLang: "Off",
+            ready: false,
+            localFileName: localFile ? localFile.name.slice(0, 120) : "",
+            localFileSizeBytes: localFile ? Number(localFile.size) : 0,
+            localDurationMs: localDurationMs > 0 ? Math.min(86400000, Math.round(localDurationMs)) : 0,
+            connectionState: "WEB_LOBBY",
+            lastSeenAt: serverTimestamp(),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          await updateSelfParticipant(false);
+        }
+      } catch (err) {
+        room = "";
+        updateViewVisibility();
+        return showErr("دخول الغرفة", err);
+      }
+
+      updateViewVisibility();
+      setStatus("ok", `متصل • الغرفة ${room} (${userRole})`);
+
+      // Live room document listener
+      unsubRoom = onSnapshot(
+        roomRef,
+        (snap) => {
+          if (!snap.exists()) {
+            setStatus("err", "تم حذف الغرفة من المضيف.");
+            return;
+          }
+          roomData = snap.data();
+          isHost = roomData.hostId === currentUser.uid;
+          userRole = isHost ? "HOST" : "GUEST";
+          syncParticipantSubscriptions(roomData.memberUids || []);
+          renderParticipants();
+          renderLobbyFileComparison();
+          applyRemoteRoomState(roomData);
+        },
+        (err) => showErr("مزامنة الغرفة", err)
+      );
+
+      subscribeMessages();
+
+      // Heartbeat every 15 seconds updating lastSeenAt
+      heartbeatTimer = setInterval(() => {
+        updateSelfParticipant();
+      }, 15000);
+    }
+
+    async function enterWatchMode(forced) {
+      if (!room || !localFile) return;
+      inWatchView = true;
+      updateViewVisibility();
+      await updateSelfParticipant(true);
+      if (isHost && roomData) {
+        try {
+          await updateDoc(doc(db, "rooms", room), {
+            sessionStarted: true,
+            movieTitle: localFile.name.slice(0, 120),
+            hostDurationMs: localDurationMs > 0 ? Math.min(86400000, Math.round(localDurationMs)) : (roomData.hostDurationMs || 0),
+            updatedAt: serverTimestamp()
+          });
+        } catch (err) {
+          showErr("بدء الجلسة", err);
+        }
+      }
+      setStatus("ok", forced ? `دخلت على مسؤوليتك • الغرفة ${room}` : `في وضع المشاهدة • الغرفة ${room}`);
+      if (pendingRoomSnapshot) {
+        const s = pendingRoomSnapshot;
+        pendingRoomSnapshot = null;
+        applyRemoteRoomState(s);
+      }
+    }
+
+    async function pushState(reason = "sync") {
+      if (!room || !currentUser || !inWatchView || applyingRemote || Date.now() < suppressUntil) return;
+      if (!roomData) return;
+
+      const playingNow = !video.paused && !video.ended;
+      const posMs = Math.max(0, Math.min(86400000, Math.round((video.currentTime || 0) * 1000)));
+      const nextSeq = (Number(roomData.syncSequence) || 0) + 1;
+      lastRemoteSeq = nextSeq;
+
+      try {
+        if (isHost) {
+          await updateDoc(doc(db, "rooms", room), {
+            playing: playingNow,
+            positionMs: posMs,
+            playbackRate: Number(video.playbackRate) || 1,
+            syncSequence: nextSeq,
+            lastControlledBy: currentUser.uid,
+            sessionStarted: true,
+            updatedAt: serverTimestamp()
+          });
+        } else if (canPause && (reason === "play" || reason === "pause") && playingNow !== Boolean(roomData.playing)) {
+          // Tier 2: permitted guest can toggle play/pause only
+          await updateDoc(doc(db, "rooms", room), {
+            playing: playingNow,
+            positionMs: posMs,
+            syncSequence: nextSeq,
+            lastControlledBy: currentUser.uid,
+            updatedAt: serverTimestamp()
+          });
+        } else if (!isHost && reason !== "manual") {
+          setStatus("warn", "التحكم في التشغيل للمضيف فقط (اطلب صلاحية الإيقاف المؤقت من الأندرويد).");
+        }
+      } catch (err) {
+        showErr("تحديث الحالة", err);
+      }
+    }
+
+    async function leaveRoom() {
+      const leavingRoom = room;
+      const wasHost = isHost;
+      cleanupListeners();
+      inWatchView = false;
+      room = "";
+      roomData = null;
+      pendingRoomSnapshot = null;
+      $("roomTag").textContent = "--";
+      $("messages").innerHTML = "";
+      $("lobbyParticipants").innerHTML = "";
+      $("watchParticipants").innerHTML = "";
+      $("remoteMeta").textContent = "الغرفة: --";
+      updateViewVisibility();
+
+      if (currentUser && leavingRoom) {
+        try {
+          await deleteDoc(doc(db, "rooms", leavingRoom, "participants", currentUser.uid));
+        } catch (err) {
+          console.warn("Participant delete on leave:", err);
+        }
+        if (!wasHost) {
+          try {
+            await updateDoc(doc(db, "rooms", leavingRoom), {
+              memberUids: arrayRemove(currentUser.uid),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            console.warn("memberUids remove on leave:", err);
+          }
+        }
+      }
+      setStatus("", "تم الخروج من الغرفة");
+    }
+
+    // Auth bindings
+    $("googleSignInBtn").addEventListener("click", async () => {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err?.code === "auth/popup-blocked") {
+          await signInWithRedirect(auth, provider);
+        } else {
+          showErr("تسجيل الدخول", err);
+        }
+      }
+    });
+
+    $("signOutBtn").addEventListener("click", async () => {
+      await leaveRoom();
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        if (!$("nameInput").value.trim() && user.displayName) {
+          $("nameInput").value = user.displayName.slice(0, 40);
+        }
+        $("userLabel").textContent = user.displayName || user.email || user.uid.slice(0, 8);
+        if (user.photoURL) {
+          $("userAvatar").src = user.photoURL;
+          $("userAvatar").style.display = "block";
+        }
+        setStatus("ok", `مسجّل الدخول: ${user.displayName || user.email || "Google"}`);
+      } else {
+        cleanupListeners();
+        room = "";
+        inWatchView = false;
+        setStatus("", "غير مسجّل الدخول");
+      }
+      updateViewVisibility();
+    });
+
+    // UI event bindings
+    $("joinBtn").addEventListener("click", joinRoom);
+    $("roomInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); joinRoom(); }
+    });
+
+    $("fileInput").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      localFile = f;
+      localDurationMs = 0;
+      objectUrl = URL.createObjectURL(f);
+      video.src = objectUrl;
+      video.style.display = "block";
+      renderLobbyFileComparison();
+      updateSelfParticipant();
+    });
+
+    video.addEventListener("loadedmetadata", () => {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        localDurationMs = Math.round(video.duration * 1000);
+        updateSelfParticipant();
+      }
+      if (pendingRoomSnapshot && inWatchView) {
+        const s = pendingRoomSnapshot;
+        pendingRoomSnapshot = null;
+        applyRemoteRoomState(s);
+      }
+    });
+
+    $("enterWatchBtn").addEventListener("click", () => enterWatchMode(false));
+    $("forceEnterBtn").addEventListener("click", () => enterWatchMode(true));
+    $("backLobbyBtn").addEventListener("click", () => {
+      inWatchView = false;
+      updateViewVisibility();
+      updateSelfParticipant(false);
+    });
+    $("syncBtn").addEventListener("click", () => pushState("manual"));
+    $("leaveBtn").addEventListener("click", leaveRoom);
+    $("lobbyLeaveBtn").addEventListener("click", leaveRoom);
+
+    ["play", "pause", "seeked", "ratechange"].forEach((ev) => {
+      video.addEventListener(ev, () => pushState(ev));
+    });
+
+    $("chatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = ($("chatInput").value || "").trim().slice(0, 1000);
+      if (!text || !room || !currentUser || !roomData) return;
+      try {
+        await addDoc(collection(db, "rooms", room, "messages"), {
+          roomId: room,
+          senderId: currentUser.uid,
+          senderName: getDisplayName(),
+          senderRole: userRole,
+          avatarIndex: Math.abs(currentUser.uid.charCodeAt(0) || 0) % 8,
+          text,
+          messageType: "CHAT",
+          memberUids: Array.isArray(roomData.memberUids) ? roomData.memberUids : [currentUser.uid],
+          reactionCounts: {},
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        $("chatInput").value = "";
+      } catch (err) {
+        showErr("إرسال رسالة", err);
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      cleanupListeners();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    });
+
+    const urlRoom = new URLSearchParams(window.location.search).get("room");
+    if (urlRoom) $("roomInput").value = urlRoom.trim().toUpperCase();
+  </script>
+</body>
+</html>
